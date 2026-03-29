@@ -5,7 +5,7 @@ resource "aws_eks_node_group" "eks-node-group" {
   subnet_ids      = [data.aws_subnet.subnet.id, aws_subnet.public-subnet2.id]
 
   remote_access {
-    ec2_ssh_key = "your-existing-keypair-name"
+    ec2_ssh_key = "abi"
   }   
   /* Open AWS Console -> EC2 -> Key Pairs.
 Copy the Key pair name exactly (example: my-eks-key).
@@ -19,7 +19,7 @@ Run terraform plan and then terraform apply.*/
   }
 
   ami_type       = "AL2_x86_64"
-  instance_types = ["t2.medium"]
+  instance_types = ["t3.micro"]
   disk_size      = 20
 
   depends_on = [
